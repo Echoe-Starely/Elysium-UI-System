@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="体验 Elysium UI 当前已有的基础能力、分层玻璃、组件交互与动效。">
+  <title>Elysium UI · 能力展示</title>
+  <link rel="stylesheet" href="/showcase/styles.css"><script type="module" src="/showcase/main.js"></script>
+</head>
+<body>
+<div class="showcase-app" id="showcase-app">
+  <aside class="sidebar" aria-label="展示导航">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">e.</span><span>Elysium <b>UI</b><small>COMPONENT WORKSHOP</small></span></a>
+    <div class="sidebar-label">探索现有能力</div>
+    <nav><a href="#materials"><span>01</span> 材质实验室 <i>↗</i></a><a href="#foundation"><span>02</span> 基础能力 <i>↗</i></a><a href="#components"><span>03</span> 组件交互 <i>↗</i></a><a href="#motion"><span>04</span> 动效控制 <i>↗</i></a><a href="#next"><span>05</span> 待一起设计 <i>↗</i></a></nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> 本地交互展示<p>外观属于这个展示页。<br>能力来自当前公共库。</p><code>3.0.0-preview.10</code></div>
+  </aside>
+  <main id="top">
+    <header class="topline">
+      <span>工作台 / 能力展示</span>
+      <div class="topline-tools">
+        <div class="page-theme"><span>页面主题</span><div class="select-demo compact-select" id="page-theme"><div class="select-control"><button class="select-trigger" type="button"><span class="selected-label">跟随系统</span><span class="select-chevron" aria-hidden="true"></span></button></div><div class="select-popup"><div class="select-list"></div></div></div></div>
+        <span class="version"><span class="live-dot"></span> 当前源码 · 已接入</span>
+      </div>
+    </header>
+    <div class="intro"><div><p class="eyebrow">EXPLORE · INTERACT · REFINE</p><h1>组件与材质，<span>亲手试一试。</span></h1><p class="intro-copy">把已有能力放到同一个工作台。先体验，再一起决定下一步做什么。</p></div><div class="inventory"><div><strong id="method-count">—</strong><span>公开方法</span></div><div><strong id="element-count">—</strong><span>行为元素</span></div></div></div>
+    <p class="load-state" id="load-state" role="status">正在连接组件…</p>
+    <section id="materials" aria-labelledby="materials-title">
+      <div class="section-heading"><div><span class="section-number">01 / MATERIAL</span><h2 id="materials-title">材质实验室</h2></div><span class="status-tag">已有 · 分层玻璃</span></div>
+      <div class="material-layout"><div class="material-stage" id="material-stage">
+        <div class="scene-orb scene-orb--one"></div><div class="scene-orb scene-orb--two"></div><div class="scene-lines"></div>
+        <div class="scene-caption">LIGHT / FORM<br><strong>透过表面，看见背景。</strong></div>
+        <div class="material-samples">
+          <button class="glass-sample" id="glass-a" aria-label="体验可调玻璃"><span class="glass-lens"><span class="glass-surface"></span><span class="glass-light"></span></span><span class="glass-content"><span class="glass-icon" aria-hidden="true">✳</span><strong>一片光，一层玻璃</strong><span>移入追光 · 按住体验形变</span><span class="glass-bottom">可调实例 A <span aria-hidden="true">↗</span></span></span></button>
+          <button class="glass-sample glass-sample--small" id="glass-b" aria-label="体验独立玻璃对照"><span class="glass-lens"><span class="glass-surface"></span><span class="glass-light"></span></span><span class="glass-content"><span class="glass-icon" aria-hidden="true">◈</span><strong>各自独立</strong><span>左侧调整，不影响这里</span><span class="glass-bottom">固定实例 B <span aria-hidden="true">↗</span></span></span></button>
+        </div><span class="scene-note">背景保持原色 · 效果只在表面内发生</span>
+      </div><div class="material-controls panel">
+        <span class="mini-label">调整实例 A</span><h3>找到你想要的质感</h3>
+        <label class="range-label" for="glass-blur">背景模糊 <output id="glass-blur-value">16 px</output></label><input id="glass-blur" type="range" min="0" max="32" value="16">
+        <label class="range-label" for="glass-opacity">表面填色 <output id="glass-opacity-value">22%</output></label><input id="glass-opacity" type="range" min="0" max="80" value="22">
+        <label class="check-line"><input type="checkbox" id="glass-solid"> 查看不透明对照</label><button class="text-button" id="glass-reset">恢复示例参数 <span>↺</span></button>
+        <p class="result" id="glass-state" aria-live="polite">正在绑定材质…</p><p class="subtle">背景模糊、局部追光、按压反馈和系统偏好降级。下方可单独对照边缘折射。</p>
+      </div></div>
+      <article class="panel refraction-demo" id="refraction-demo">
+        <div><div class="card-title"><h3>玻璃边缘折射</h3><span class="small-tag">背景位移</span></div><p class="card-description">拉动强度，观察网格穿过玻璃边缘时的弯折。</p>
+          <p><a class="button" href="/showcase/glass-clock.html">查看明暗背景上的柔边玻璃 ↗</a></p>
+          <label class="range-label" for="refraction-scale">折射强度 <output id="refraction-value">28</output></label><input id="refraction-scale" type="range" min="0" max="48" value="28">
+          <label class="check-line"><input id="refraction-enabled" type="checkbox" checked> 启用折射</label><label class="check-line"><input id="refraction-interior" type="checkbox" checked> 内部曲面折射</label><p class="result" id="refraction-state" aria-live="polite"></p><p class="subtle">浏览器可用时显示 SVG 背景折射；关闭后保留普通玻璃。系统减少透明度时使用不透明表面。</p>
+        </div>
+        <div class="refraction-scene"><span class="refraction-background" aria-hidden="true">ELYSIUM<br>GLASS / 07</span><div class="refraction-lens"><div class="refraction-body"><div class="refraction-surface" id="refraction-surface"></div><span class="glass-light refraction-light"></span></div><strong>透过玻璃</strong><span>边缘弯折 · 中心清晰</span></div></div>
+        <svg class="filter-definitions" aria-hidden="true"><defs><filter id="demo-refraction-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="demo-refraction-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="edge-map"/><feDisplacementMap id="demo-refraction-displacement" in="SourceGraphic" in2="edge-map"/></filter></defs></svg>
+      </article>
+    </section>
+    <section id="foundation" aria-labelledby="foundation-title">
+      <div class="section-heading"><div><span class="section-number">02 / FOUNDATION</span><h2 id="foundation-title">基础能力</h2></div><p>同一页面，不同实例，各用各的参数。</p></div>
+      <div class="demo-grid">
+        <article class="panel demo-card"><div class="card-title"><h3>独立主题与密度</h3><span class="small-tag">作用域隔离</span></div><p class="card-description">切换左边的主题，右边保持不变。</p>
+          <div class="theme-pair"><div class="theme-example" id="theme-a"><span class="mini-label">实例 A</span><strong>让界面跟随你</strong><p>主题和密度各自生效。</p><span class="theme-chip">可调整</span></div><div class="theme-example" id="theme-b"><span class="mini-label">实例 B</span><strong>保留自己的样子</strong><p>始终保持浅色与宽松。</p><span class="theme-chip">固定对照</span></div></div>
+          <div class="control-row"><eu-segmented id="theme-choice" aria-label="实例 A 主题" value="light"><button value="light">浅色</button><button value="dark">深色</button><button value="system">跟随系统</button></eu-segmented><label class="check-line"><input type="checkbox" id="density-toggle"> 紧凑</label></div><p class="result" id="theme-state" aria-live="polite">A：浅色 · B：浅色</p>
+        </article>
+        <article class="panel demo-card"><div class="card-title"><h3>局部样式的绑定与恢复</h3><span class="small-tag">独立生命周期</span></div><p class="card-description">修改一个元素，再释放绑定，恢复它原来的样子。</p><div class="style-stage"><div class="style-specimen" id="style-specimen"><span aria-hidden="true">✦</span><strong>只改变这个元素</strong><small>周围的界面保持不变</small></div></div><div class="control-row"><button class="button primary" id="style-update">应用另一组样式</button><button class="button" id="style-dispose">释放并恢复</button><button class="text-button" id="style-rebind" disabled>重新绑定</button></div><p class="result" id="style-state" aria-live="polite">展示参数已绑定</p></article>
+      </div>
+    </section>
+    <section id="components" aria-labelledby="components-title">
+      <div class="section-heading"><div><span class="section-number">03 / INTERACTION</span><h2 id="components-title">组件交互</h2></div><p>可以点击，也可以用 Tab、方向键和 Esc。</p></div>
+      <div class="demo-grid">
+        <article class="panel demo-card app-demo" id="app-switch-demo"><div class="card-title"><h3>应用切换与独立页签</h3><span class="small-tag">内容保留</span></div><p class="card-description">切换应用后再回来，输入的内容仍然保留。World 顶部页签和底部应用栏分别切换。</p>
+          <div class="navigation-motion-controls"><span>胶囊动效</span><div class="select-demo compact-select" id="navigation-motion"><div class="select-control"><button class="select-trigger" type="button"><span class="selected-label">展示胶囊滑动</span><span class="select-chevron" aria-hidden="true"></span></button></div><div class="select-popup"><div class="select-list"></div></div></div><span id="navigation-motion-state" role="status"></span></div>
+          <div class="demo-app-panels">
+            <section id="demo-system-panel"><h4>系统界面</h4><p>网络运行正常</p><label class="field-label" for="demo-system-draft">设备名称草稿</label><input id="demo-system-draft" value="Elysium · N5105"></section>
+            <section id="demo-world-panel" hidden><h4>Elysium World</h4><div class="app-switcher world-switcher" id="demo-world-tabs"><span class="selection-indicator" id="world-indicator" aria-hidden="true"></span><button id="demo-world-overview-tab">概览</button><button id="demo-world-nodes-tab">节点</button><button id="demo-world-rules-tab">规则</button></div><section id="demo-world-overview-panel"><p>当前线路可用 · 自动选择</p></section><section id="demo-world-nodes-panel" hidden><p>节点与线路</p><label class="field-label" for="demo-world-draft">节点筛选</label><input id="demo-world-draft" placeholder="输入筛选条件"></section><section id="demo-world-rules-panel" hidden><p>规则按所选策略执行</p></section></section>
+            <section id="demo-chat-panel" hidden><h4>Elysium Chat</h4><p>自动回复已暂停</p><label class="field-label" for="demo-chat-draft">回复规则草稿</label><input id="demo-chat-draft" placeholder="保留当前编辑内容"></section>
+          </div>
+          <div class="app-dock-wrap"><div class="app-switcher" id="demo-app-dock"><span class="selection-indicator" id="dock-indicator" aria-hidden="true"></span><button id="demo-system-tab">系统</button><button id="demo-world-tab">World</button><button id="demo-chat-tab">Chat</button></div></div><p class="result" id="app-switch-state" aria-live="polite">当前应用：系统</p>
+        </article>
+        <article class="panel demo-card"><div class="card-title"><h3>异步操作与就地反馈</h3><span class="small-tag">防止重复提交</span></div><p class="card-description">执行后立即进入处理中，结果留在当前页面。</p><div class="action-stage"><label class="check-line"><input id="action-fail" type="checkbox"> 模拟连接失败</label><button class="button primary" id="async-action">检查并应用</button><p class="result" id="action-state" role="status">等待操作</p></div><p class="subtle">此处为展示数据。失败后可以修改条件并重试。</p></article>
+        <article class="panel demo-card"><div class="card-title"><h3>分段选择</h3><span class="small-tag">键盘可用</span></div><p class="card-description">切换选项，方向键会跳过禁用项。</p><div class="component-stage segmented-stage"><eu-segmented id="segmented-demo" aria-label="预览视图" value="overview"><button value="overview">概览</button><button value="detail">详情</button><button value="unavailable" disabled>暂不可用</button></eu-segmented><div class="segment-preview" id="segment-preview"><span aria-hidden="true">▥</span><strong>一眼看见全貌</strong><p>这是概览视图的示例内容。</p></div></div><p class="result" id="segmented-state" aria-live="polite">当前：概览</p></article>
+        <article class="panel demo-card"><div class="card-title"><h3>下拉选择与自由输入</h3><span class="small-tag">独立双实例</span></div><p class="card-description">一个固定选择，一个可搜索，也可以保留自由文本。</p><div class="select-pair">
+          <div class="select-demo" id="select-fixed"><label class="field-label" id="fixed-label">工作空间</label><div class="select-control"><button class="select-trigger" type="button"><span class="selected-label">设计工作室</span><span class="select-chevron" aria-hidden="true"></span></button></div><div class="select-popup"><div class="select-list"></div></div></div>
+          <div class="select-demo" id="select-editable"><label class="field-label" for="editable-input">搜索或输入</label><div class="select-control"><input class="select-trigger" id="editable-input" placeholder="试试输入“玻璃”" autocomplete="off"><button class="select-toggle" aria-label="展开输入建议" type="button"><span class="select-chevron" aria-hidden="true"></span></button></div><div class="select-popup"><div class="select-list"></div></div></div>
+        </div><p class="helper">展开后用方向键浏览，Enter 选择，Esc 关闭。</p><p class="result" id="select-state" aria-live="polite">工作空间：设计工作室 · 输入：空</p></article>
+        <article class="panel demo-card"><div class="card-title"><h3>浮动控件</h3><span class="small-tag">焦点管理</span></div><p class="card-description">展开、外部点击关闭、Esc 关闭并回到触发按钮。</p><div class="component-stage floating-stage"><eu-floating-control id="floating-demo" aria-label="展示工具"><button class="button" data-eu-trigger>打开快捷工具 <span>＋</span></button><div class="floating-panel" data-eu-panel hidden><span class="mini-label">快捷工具</span><button class="floating-option" data-tool="标记灵感">✦ <span>标记灵感</span><span>↗</span></button><button class="floating-option" data-tool="记录问题">◎ <span>记录问题</span><span>↗</span></button><p>这些操作只更新本页示例。</p></div></eu-floating-control></div><p class="result" id="floating-state" aria-live="polite">工具已收起</p></article>
+        <article class="panel demo-card"><div class="card-title"><h3>原生模态对话框</h3><span class="small-tag">焦点恢复</span></div><p class="card-description">打开后焦点留在对话框中，关闭后回到原按钮。</p><div class="component-stage dialog-stage"><span class="dialog-symbol" aria-hidden="true">▱</span><button class="button primary" id="dialog-open">打开对话框 <span>↗</span></button></div><p class="result" id="dialog-state" aria-live="polite">等待打开</p><eu-dialog id="dialog-demo" dismissible><dialog aria-labelledby="dialog-title"><span class="dialog-icon" aria-hidden="true">✦</span><span class="mini-label">一个独立的交互空间</span><h2 id="dialog-title">接下来，一起做什么？</h2><p>现有对话框支持原生模态、Esc 关闭和焦点恢复。这里的内容与外观属于展示页。</p><label class="field-label" for="dialog-input">随手写下一个组件想法</label><input id="dialog-input" placeholder="例如：一个清晰的通知组件"><p class="subtle">仅留在本页内存中，刷新后清空。</p><div class="dialog-actions"><button class="button" data-eu-close>稍后再想</button><button class="button primary" id="dialog-confirm">记在这页</button></div></dialog></eu-dialog></article>
+        <article class="panel demo-card policy-card"><div><div class="card-title"><h3>容器内的交互策略</h3><span class="small-tag">编辑区保留</span></div><p class="card-description">限制只在下面这个区域生效，输入框始终可正常编辑。</p><label class="check-line"><input type="checkbox" id="policy-enabled" checked> 启用局部右键与文字选择限制</label><p class="result" id="policy-state" aria-live="polite">局部策略已启用</p></div><div class="policy-scope" id="policy-scope"><span class="mini-label">独立作用区域</span><p class="policy-text">这段文字的选取和右键由本区域策略控制。</p><label class="field-label" for="policy-input">可编辑内容</label><input id="policy-input" value="这里可以编辑和选择文字"></div></article>
+      </div>
+    </section>
+    <article class="panel demo-card"><div class="card-title"><h3>顶层提示</h3><span class="small-tag">不占页面高度</span></div><p class="card-description">显示三秒，悬停和键盘聚焦暂停计时，关闭过程中可重新触发。</p><button class="button" id="notice-open">显示提示</button><div id="notice-demo" hidden><div class="panel" id="notice-content"><span role="status">操作已完成</span><button class="button" id="notice-dismiss" aria-label="关闭提示">关闭</button></div></div></article>
+    <section id="motion" aria-labelledby="motion-title">
+      <div class="section-heading"><div><span class="section-number">04 / MOTION</span><h2 id="motion-title">动效控制</h2></div><p>体验播放、打断、反向续接和减少动态效果。</p></div>
+      <div class="demo-grid">
+        <article class="panel demo-card"><div class="card-title"><h3>从当前画面继续</h3><span class="small-tag">可中断</span></div><p class="card-description">连续点“向右”和“向左”，观察中途反向。</p><div class="motion-track" id="motion-track"><div class="motion-grid"></div><span class="track-label track-label--start">A</span><span class="track-label track-label--end">B</span><div class="motion-object" id="motion-object" aria-label="可移动的示例元素">↔</div></div><div class="control-row"><button class="button" id="motion-left">← 向左</button><button class="button primary" id="motion-right">向右 →</button><button class="text-button" id="motion-cancel">取消并复位</button></div><label class="check-line"><input type="checkbox" id="motion-reduce"> 使用即时反馈（减少动态效果）</label><p class="result" id="motion-state" aria-live="polite">当前位置：A</p></article>
+        <article class="panel demo-card"><div class="card-title"><h3>一次播放与独立取消</h3><span class="small-tag">完成信号</span></div><p class="card-description">这段动画拥有自己的句柄，不影响旁边的移动。</p><div class="pulse-stage"><div class="pulse-orbit"></div><div class="pulse-object" id="pulse-object" aria-label="一次播放示例">✳</div></div><div class="control-row"><button class="button primary" id="pulse-play">播放一次</button><button class="button" id="pulse-cancel">取消</button></div><p class="result" id="pulse-state" aria-live="polite">等待播放</p></article>
+      </div>
+    </section>
+    <section id="next" aria-labelledby="next-title"><div class="section-heading"><div><span class="section-number">05 / WHAT’S NEXT</span><h2 id="next-title">留给下一次，一起完成。</h2></div></div><div class="next-panel"><div><h3>先有真实能力，再加入展示。</h3><p>后续可按实际界面需要继续扩展。</p></div><ul><li><span>01</span> 更完整的光学渲染与跨浏览器适配</li><li><span>02</span> 通用内容高度动画与布局过渡</li><li><span>03</span> 复杂表格与通知队列的行为契约</li></ul><p class="next-note">按钮、滑块、普通输入框和状态标签沿用原生语义及页面 CSS。应用切换、异步操作、选中指示器与边缘位移已接入公共方法。</p></div></section>
+    <footer><a href="#top">Elysium UI <span>↑ 回到顶部</span></a><p>现有能力的可操作目录 · 新组件完成后持续更新</p></footer>
+  </main>
+</div>
+</body></html>

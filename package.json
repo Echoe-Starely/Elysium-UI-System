@@ -1,0 +1,35 @@
+{
+  "name": "@elysium/ui",
+  "version": "3.0.0-preview.10",
+  "description": "Elysium 无样式、无视觉预设的组件行为与显式作用域方法库。",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "main": "./dist/index.js",
+  "types": "./dist/types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "node showcase/server.mjs",
+    "showcase": "node showcase/server.mjs",
+    "build": "node scripts/check-structure.mjs && node scripts/build.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
+    "test": "node scripts/build.mjs && node --test \"tests/**/*.test.mjs\"",
+    "check": "npm run check:structure && npm test",
+    "prepack": "npm run check"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Echoe-Starely/Elysium-UI-System.git"
+  }
+}

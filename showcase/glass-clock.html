@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>柔边玻璃 · Elysium UI</title>
+  <link rel="stylesheet" href="./glass-clock.css">
+  <script type="module" src="./glass-clock.js"></script>
+</head>
+<body>
+<main class="glass-workbench">
+  <header class="preview-header"><strong>Elysium UI</strong><a href="/#materials">材质实验室 ↗</a></header>
+  <div class="preview-title">
+    <h1>沉浸光感</h1>
+    <eu-segmented class="scene-choice" aria-label="背景光照" value="dark"><button type="button" value="dark">暗光背景</button><button type="button" value="light">亮光背景</button></eu-segmented>
+  </div>
+  <div class="glass-stage" data-scene="dark">
+    <div class="orbital-art" aria-hidden="true"></div>
+    <div class="clock-card">
+      <div class="clock-shade" aria-hidden="true"></div>
+      <div class="clock-lens" aria-hidden="true"><div class="clock-surface"></div><div class="clock-light"></div><div class="clock-rim"></div></div>
+      <svg class="clock-filters" aria-hidden="true"><defs><filter id="clock-edge" x="0" y="0" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feImage x="0" y="0" preserveAspectRatio="none" result="edge"/><feDisplacementMap in="SourceGraphic" in2="edge"/>
+      </filter></defs></svg>
+      <div class="clock-face"><span>本地时间</span><time></time><span id="clock-date"></span></div>
+    </div>
+  </div>
+  <div class="preview-controls">
+    <label>折射强度 <output for="strength">20</output><input id="strength" type="range" min="0" max="48" value="20" aria-label="折射强度"></label>
+    <label>模糊度 <output for="blur">8 px</output><input id="blur" type="range" min="0" max="32" value="8" aria-label="模糊度"></label>
+    <label>表面填色 <output for="tint">24%</output><input id="tint" type="range" min="0" max="100" value="24" aria-label="表面填色"></label>
+  </div>
+  <p id="mode-note" role="status"></p>
+</main>
+</body></html>

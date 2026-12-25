@@ -1,0 +1,53 @@
+* { box-sizing:border-box; }
+body { margin:0; color:#f3e9dd; background:#10100f; font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif; color-scheme:dark; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.glass-workbench { width:min(100%,1120px); margin:auto; padding:0 clamp(16px,4.5vw,60px) 36px; }
+.preview-header,.preview-title { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.preview-header { min-height:64px; border-bottom:1px solid #ffffff17; }
+.preview-header a { color:#c3b6a9; text-underline-offset:4px; font-size:13px; }
+.preview-title { flex-wrap:wrap; margin:28px 0 18px; }
+h1 { margin:0; font-size:clamp(26px,3vw,36px); letter-spacing:-.045em; }
+.scene-choice { display:inline-flex; gap:2px; padding:3px; border-radius:22px; background:#25211e; }
+.scene-choice button { border:0; border-radius:18px; padding:7px 13px; color:#ccbbb0; background:transparent; font-size:13px; }
+.scene-choice button[aria-checked=true] { background:#594738; color:#fff4e6; }
+.glass-stage {
+  --clock-width:clamp(232px,53cqw,464px); --clock-height:clamp(159px,29cqw,250px); --clock-radius:clamp(27px,5cqw,44px);
+  position:relative; isolation:isolate; container-type:inline-size; display:grid; place-items:center;
+  height:clamp(320px,54vh,550px); overflow:hidden; border-radius:22px; background:#0b090a; box-shadow:0 0 0 1px #ffffff17;
+}
+.orbital-art {
+  position:absolute; inset:0;
+  --limb:ellipse calc(1.49 * var(--clock-width)) calc(.99 * var(--clock-width))
+    at calc(50% - .538 * var(--clock-width) - .25 * var(--clock-radius))
+       calc(50% + .5 * var(--clock-height) - .71 * var(--clock-width) - 1.02 * var(--clock-radius));
+  background:
+    radial-gradient(var(--limb),transparent 90%,#a2471c12 95%,#b45a242b 98%,#ee9d5696 99.45%,#fff0c8 99.86%,#fff9e5 100%,#ffcf91 100.2%,#d98a45c2 100.7%,#ac592e70 102.3%,#64352736 106%,transparent 113%),
+    radial-gradient(ellipse 93% 104% at 10% -21%,transparent 79%,#4e243352 86%,#ba5b5955 94%,#efafa075 97%,#7a454154 99%,transparent 104%),
+    radial-gradient(var(--limb),#241a1b11 57%,#59313555 65%,#ac666352 72%,#532c3666 79%,#19121566 88%,transparent 96%),
+    radial-gradient(ellipse at 72% 68%,var(--core,#6e4435) 0%,var(--halo,#341e20) 24%,var(--field,#171115) 47%,var(--sky,#080809) 78%);
+}
+.glass-stage[data-scene=light] { --core:#ffdfae; --halo:#f2cda5; --field:#f2dacc; --sky:#fff4e3; }
+.clock-card { position:relative; width:var(--clock-width); height:var(--clock-height); border-radius:var(--clock-radius); box-shadow:0 12px 34px -20px #10090a75; }
+.clock-shade,.clock-rim,.clock-lens,.clock-surface { position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
+.clock-light { position:absolute; inset:-22px -34px; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center,#ffebd311,transparent 70%) no-repeat; background-size:68px 44px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .clock-card[data-eu-material=glass]:hover .clock-light { opacity:1; }
+}
+.clock-filters { position:absolute; width:0; height:0; pointer-events:none; }
+.clock-face { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 clamp(26px,6cqw,54px); color:#fff5e8; }
+.clock-face span { color:#f7e9dbe8; font-size:clamp(12px,1.6cqw,16px); letter-spacing:.065em; font-weight:500; }
+.clock-face time { margin:8px 0 10px -3px; font:300 clamp(62px,10cqw,100px)/.96 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:-.065em; }
+.glass-stage[data-ink=dark] [data-eu-material=glass] .clock-face { color:#281c19; }
+.glass-stage[data-ink=dark] [data-eu-material=glass] .clock-face span { color:#38231c; }
+.preview-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,4vw,54px); padding:25px 2px 12px; }
+.preview-controls label { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; font-size:14px; }
+.preview-controls output { padding:3px 12px; border:1px solid #665344; border-radius:20px; font:12px/1.3 Consolas,monospace; color:#f2d3af; background:#211f1c; }
+.preview-controls input { grid-column:1/-1; width:100%; margin:0; accent-color:#e8bb87; }
+#mode-note { color:#d8c6b6; font-size:13px; }
+@media(max-width:630px) {
+  .preview-header { min-height:54px; }
+  .preview-title { margin:22px 0 14px; }
+  .preview-controls { grid-template-columns:1fr; gap:14px; padding-top:18px; }
+}
+@media(forced-colors:active) { .clock-card { border:1px solid CanvasText; } }
